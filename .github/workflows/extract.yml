@@ -1,1 +1,38 @@
+name: Atualizar catálogo Palco MP3
 
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 0"
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependências
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Extrair links
+        run: python scraper.py
+
+      - name: Publicar catálogo
+        run: |
+          git config user.name "Radar FM Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/musicas.csv data/musicas.json
+          git diff --cached --quiet || git commit -m "Atualiza catálogo Palco MP3"
+          git push
