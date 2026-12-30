@@ -1,3 +1,3 @@
 # Uma URL de artista por linha.
 # Exemplo:
-# https://www.palcomp3.com.br/henriqueejulianooficial/
+https://www.palcomp3.com.br/henriqueejulianooficial/
