@@ -1,4 +1,4 @@
-name: Atualizar catálogo Palco MP3 Radar FM
+name: Atualizar catálogo Palco MP3
 
 on:
   workflow_dispatch:
